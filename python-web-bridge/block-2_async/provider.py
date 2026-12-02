@@ -6,7 +6,6 @@ from exceptions import ProviderError, ProviderTimeoutError, RateLimitError
 
 load_dotenv()
 
-
 class BaseProvider:
 
     def __init__(self, name: str) -> None:
@@ -15,7 +14,6 @@ class BaseProvider:
 
     async def generate(self, prompt: str, timeout_s: float = 15.0) -> dict[str, str]:
         raise NotImplementedError("Child provider classes must implement generate().")
-
 
 class MockProvider(BaseProvider):
 
@@ -35,7 +33,6 @@ class MockProvider(BaseProvider):
             "prompt": prompt,
             "reply": f"[ASYNC Mock #{self.call_count}] Answer for {prompt}",
         }
-
 
 class GeminiProvider(BaseProvider):
 
@@ -65,7 +62,6 @@ class GeminiProvider(BaseProvider):
             "reply": (response.text or "").strip(),
         }
 
-
 async def generate_with_retry(
     provider: BaseProvider,
     prompt: str,
@@ -88,7 +84,6 @@ async def generate_with_retry(
 
         await asyncio.sleep(0.5 * (attempt + 1))
     raise ProviderError("Unreachable retry state.", provider_name=provider.name)
-
 
 def get_provider(use_mock: bool | None = None) -> BaseProvider:
     if use_mock is None:
